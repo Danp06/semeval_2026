@@ -1,0 +1,18 @@
+{
+  "experiment_name": "exp6_medium_avg",
+  "run_id": "ac02934a19be493f97ff53b9b65f33c9",
+  "models": [
+    "qwen2.5:14b",
+    "gemma2:27b",
+    "llama3.1:8b"
+  ],
+  "ensemble_method": "average",
+  "weights": null,
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.6110964037354998,
+    "spearman_pvalue": 1.7408746822777598e-61,
+    "accuracy": 0.7261904761904762
+  },
+  "timestamp": "2025-11-28T10:22:49.776870"
+}

@@ -1,0 +1,33 @@
+artifact_path: file:///content/drive/MyDrive/Retos IA/SemEval_2026/mlruns/102961724544359309/models/m-977d2a4443104888b10fe26a6fb5654c/artifacts
+flavors:
+  python_function:
+    cloudpickle_version: 3.1.2
+    code: null
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pyfunc.model
+    python_model: python_model.pkl
+    python_version: 3.12.12
+    streamable: false
+is_signature_from_type_hint: false
+mlflow_version: 3.6.0
+model_id: m-977d2a4443104888b10fe26a6fb5654c
+model_size_bytes: 10172
+model_uuid: m-977d2a4443104888b10fe26a6fb5654c
+prompts: null
+run_id: ba9dd2fff5a0481bb3680fe846aebab4
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "string", "name": "precontext", "required": true}, {"type": "string",
+    "name": "sentence", "required": true}, {"type": "string", "name": "ending", "required":
+    true}, {"type": "string", "name": "judged_meaning", "required": true}, {"type":
+    "string", "name": "example_sentence", "required": true}]'
+  outputs: null
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-11-28 11:57:22.063929'

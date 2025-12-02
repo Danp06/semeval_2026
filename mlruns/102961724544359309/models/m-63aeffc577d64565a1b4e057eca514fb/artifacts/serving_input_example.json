@@ -1,0 +1,20 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "precontext",
+      "sentence",
+      "ending",
+      "judged_meaning",
+      "example_sentence"
+    ],
+    "data": [
+      [
+        "The old machine hummed in the corner of the workshop. Clara examined its dusty dials with a furrowed brow. She wondered if it could be brought back to life.",
+        "The potential couldn't be measured.",
+        "She collected a battery reader and looked on earnestly, willing some life back into the old machine.",
+        "the difference in electrical charge between two points in a circuit expressed in volts",
+        "The circuit has a high potential difference."
+      ]
+    ]
+  }
+}

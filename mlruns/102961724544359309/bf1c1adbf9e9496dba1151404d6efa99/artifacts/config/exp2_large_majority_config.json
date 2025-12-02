@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp2_large_majority",
+  "run_id": "bf1c1adbf9e9496dba1151404d6efa99",
+  "models": [
+    "llama3.1:70b",
+    "qwen2.5:32b",
+    "gemma2:27b",
+    "mixtral:8x7b"
+  ],
+  "ensemble_method": "majority",
+  "weights": null,
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.6448984017711104,
+    "spearman_pvalue": 1.946942757586305e-70,
+    "accuracy": 0.6700680272108843
+  },
+  "timestamp": "2025-11-28T12:12:11.469511"
+}

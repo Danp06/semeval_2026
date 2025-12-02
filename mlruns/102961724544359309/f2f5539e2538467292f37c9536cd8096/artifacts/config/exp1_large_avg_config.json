@@ -1,0 +1,15 @@
+{
+  "experiment_name": "exp1_large_avg",
+  "run_id": "f2f5539e2538467292f37c9536cd8096",
+  "models": [
+    "llama3.1:70b",
+    "qwen2.5:32b",
+    "gemma2:27b",
+    "mixtral:8x7b"
+  ],
+  "ensemble_method": "average",
+  "weights": null,
+  "temperature": 0.1,
+  "results": null,
+  "timestamp": "2025-11-28T11:32:01.107842"
+}

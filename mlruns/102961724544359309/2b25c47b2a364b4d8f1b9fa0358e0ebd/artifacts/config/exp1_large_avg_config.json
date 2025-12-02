@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp1_large_avg",
+  "run_id": "2b25c47b2a364b4d8f1b9fa0358e0ebd",
+  "models": [
+    "llama3.1:70b",
+    "qwen2.5:32b",
+    "gemma2:27b",
+    "mixtral:8x7b"
+  ],
+  "ensemble_method": "average",
+  "weights": null,
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.6739768791122847,
+    "spearman_pvalue": 4.25255332267083e-79,
+    "accuracy": 0.7465986394557823
+  },
+  "timestamp": "2025-11-28T10:19:49.697762"
+}

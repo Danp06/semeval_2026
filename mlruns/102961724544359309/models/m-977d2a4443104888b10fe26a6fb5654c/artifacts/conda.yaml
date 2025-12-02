@@ -1,0 +1,11 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.12.12
+- pip<=24.1.2
+- pip:
+  - mlflow==3.6.0
+  - requests
+  - numpy
+  - scipy
+name: mlflow-env

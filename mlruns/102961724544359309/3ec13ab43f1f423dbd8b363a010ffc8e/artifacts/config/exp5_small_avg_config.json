@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp5_small_avg",
+  "run_id": "3ec13ab43f1f423dbd8b363a010ffc8e",
+  "models": [
+    "llama3.1:8b",
+    "qwen2.5:7b",
+    "gemma2:9b",
+    "mistral:7b"
+  ],
+  "ensemble_method": "average",
+  "weights": null,
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.5764335901078338,
+    "spearman_pvalue": 2.304422637194935e-53,
+    "accuracy": 0.6870748299319728
+  },
+  "timestamp": "2025-11-28T09:57:10.707887"
+}

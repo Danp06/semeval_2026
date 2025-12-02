@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp9_avg_temp0.7",
+  "run_id": "76e553c9a36442fb8c736226e46e85ba",
+  "models": [
+    "llama3.1:70b",
+    "qwen2.5:32b",
+    "gemma2:27b",
+    "mixtral:8x7b"
+  ],
+  "ensemble_method": "average",
+  "weights": null,
+  "temperature": 0.7,
+  "results": {
+    "spearman": 0.6641960874395377,
+    "spearman_pvalue": 4.473236192428984e-76,
+    "accuracy": 0.7380952380952381
+  },
+  "timestamp": "2025-11-28T13:23:28.850766"
+}

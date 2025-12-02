@@ -1,0 +1,19 @@
+artifact_path: file:///content/drive/MyDrive/Retos IA/SemEval_2026/mlruns/102961724544359309/models/m-304fcc5d1b194aa1ab22a997d0bee282/artifacts
+flavors:
+  python_function:
+    cloudpickle_version: 3.1.2
+    code: null
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pyfunc.model
+    python_model: python_model.pkl
+    python_version: 3.12.12
+    streamable: false
+mlflow_version: 3.6.0
+model_id: m-304fcc5d1b194aa1ab22a997d0bee282
+model_size_bytes: 9007
+model_uuid: m-304fcc5d1b194aa1ab22a997d0bee282
+prompts: null
+run_id: 541a010eda2f4b16a70d032fd10789dd
+utc_time_created: '2025-11-28 10:19:52.441950'

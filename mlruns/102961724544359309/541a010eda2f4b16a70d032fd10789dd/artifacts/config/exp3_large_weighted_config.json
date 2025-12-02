@@ -1,0 +1,24 @@
+{
+  "experiment_name": "exp3_large_weighted",
+  "run_id": "541a010eda2f4b16a70d032fd10789dd",
+  "models": [
+    "llama3.1:70b",
+    "qwen2.5:32b",
+    "gemma2:27b",
+    "mixtral:8x7b"
+  ],
+  "ensemble_method": "weighted",
+  "weights": [
+    0.35,
+    0.35,
+    0.15,
+    0.15
+  ],
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.6794762027697026,
+    "spearman_pvalue": 7.547027369085924e-81,
+    "accuracy": 0.717687074829932
+  },
+  "timestamp": "2025-11-28T10:19:52.675695"
+}

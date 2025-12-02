@@ -1,0 +1,17 @@
+{
+  "experiment_name": "exp4_top2_avg",
+  "run_id": "a9bb40c85263477095fb5bb6452e2ba7",
+  "models": [
+    "llama3.1:70b",
+    "qwen2.5:32b"
+  ],
+  "ensemble_method": "average",
+  "weights": null,
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.6862405804033809,
+    "spearman_pvalue": 4.6857855461737156e-83,
+    "accuracy": 0.7329931972789115
+  },
+  "timestamp": "2025-11-28T10:09:38.230922"
+}

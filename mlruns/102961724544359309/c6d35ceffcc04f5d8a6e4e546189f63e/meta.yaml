@@ -1,0 +1,14 @@
+artifact_uri: file:///content/drive/MyDrive/Retos IA/SemEval_2026/mlruns/102961724544359309/c6d35ceffcc04f5d8a6e4e546189f63e/artifacts
+end_time: 1764325370884
+entry_point_name: ''
+experiment_id: '102961724544359309'
+lifecycle_stage: active
+run_id: c6d35ceffcc04f5d8a6e4e546189f63e
+run_name: exp8_baseline_llama70b
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764325370381
+status: 3
+tags: []
+user_id: root

@@ -1,0 +1,14 @@
+artifact_uri: file:///content/drive/MyDrive/Retos IA/SemEval_2026/mlruns/102961724544359309/e957d474fcc6495bbcd699915219e62a/artifacts
+end_time: 1764325191237
+entry_point_name: ''
+experiment_id: '102961724544359309'
+lifecycle_stage: active
+run_id: e957d474fcc6495bbcd699915219e62a
+run_name: exp2_large_majority
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764325189737
+status: 3
+tags: []
+user_id: root

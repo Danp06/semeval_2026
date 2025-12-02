@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp7_mixed_avg",
+  "run_id": "837541e4a1bd442e9ec38554c716867e",
+  "models": [
+    "llama3.1:70b",
+    "qwen2.5:14b",
+    "llama3.1:8b",
+    "qwen2.5:7b"
+  ],
+  "ensemble_method": "average",
+  "weights": null,
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.6498545722707703,
+    "spearman_pvalue": 7.592130339975057e-72,
+    "accuracy": 0.7448979591836735
+  },
+  "timestamp": "2025-11-28T13:05:06.277545"
+}

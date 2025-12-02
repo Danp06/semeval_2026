@@ -1,0 +1,10 @@
+artifact_location: file:///content/drive/MyDrive/Retos IA/SemEval_2026/mlruns/102961724544359309/models/m-977d2a4443104888b10fe26a6fb5654c/artifacts
+creation_timestamp: 1764331040856
+experiment_id: '102961724544359309'
+last_updated_timestamp: 1764331074305
+model_id: m-977d2a4443104888b10fe26a6fb5654c
+model_type: null
+name: model
+source_run_id: ba9dd2fff5a0481bb3680fe846aebab4
+status: 2
+status_message: null

@@ -1,0 +1,16 @@
+{
+  "experiment_name": "exp8_baseline_llama70b",
+  "run_id": "c6d35ceffcc04f5d8a6e4e546189f63e",
+  "models": [
+    "llama3.1:70b"
+  ],
+  "ensemble_method": "single",
+  "weights": null,
+  "temperature": 0.1,
+  "results": {
+    "spearman": 0.6312195486583242,
+    "spearman_pvalue": 1.1108309137574241e-66,
+    "accuracy": 0.6479591836734694
+  },
+  "timestamp": "2025-11-28T10:22:50.873260"
+}

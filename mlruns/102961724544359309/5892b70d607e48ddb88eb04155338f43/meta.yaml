@@ -1,0 +1,15 @@
+artifact_uri: file:///content/drive/MyDrive/Retos IA/SemEval_2026/mlruns/102961724544359309/5892b70d607e48ddb88eb04155338f43/artifacts
+deleted_time: 1764337266889
+end_time: 1764321106409
+entry_point_name: ''
+experiment_id: '102961724544359309'
+lifecycle_stage: deleted
+run_id: 5892b70d607e48ddb88eb04155338f43
+run_name: validation_test
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764321106219
+status: 3
+tags: []
+user_id: root
