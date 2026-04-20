@@ -69,3 +69,36 @@ def evaluate(ref_file, pred_file):
     acc = accuracy_within_standard_deviation_score(pred_file, gold_data)
     
     return {"spearman": corr, "spearman_pvalue": p_value, "accuracy": acc}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 4:
+        print("Uso: python scoring.py <ref_file> <pred_file> <output_file>")
+        print("  ref_file:   archivo de referencia (gold labels)")
+        print("  pred_file:  archivo de predicciones")
+        print("  output_file: archivo donde guardar los scores (JSON)")
+        sys.exit(1)
+
+    ref_file = sys.argv[1]
+    pred_file = sys.argv[2]
+    output_file = sys.argv[3]
+
+    if not os.path.exists(ref_file):
+        print(f"Error: no existe el archivo de referencia: {ref_file}")
+        sys.exit(1)
+    if not os.path.exists(pred_file):
+        print(f"Error: no existe el archivo de predicciones: {pred_file}")
+        sys.exit(1)
+
+    result = evaluate(ref_file, pred_file)
+    if result is None:
+        print("Error: el archivo de predicciones no cumple el formato esperado")
+        sys.exit(1)
+
+    os.makedirs(os.path.dirname(output_file) or ".", exist_ok=True)
+    with open(output_file, "w") as f:
+        json.dump(result, f, indent=2)
+
+    print(f"Scores guardados en {output_file}")
+    print(f"  Spearman: {result['spearman']:.4f} (p={result['spearman_pvalue']:.4e})")
+    print(f"  Accuracy: {result['accuracy']:.4f}")

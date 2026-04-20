@@ -1,25 +1,24 @@
-### %%
+
 # ============================================================================
 # Notebook para ensambles con MLflow avanzado
 # ============================================================================
 # Múltiples estrategias, hyperparameter tuning, model logging
 
 # ============================================================================
-# Celda 1: Instalar dependencias
+# Instalar dependencias
 # ============================================================================
-#!pip install -q mlflow scipy tqdm optuna cloudpickle
+!pip install -q mlflow scipy tqdm optuna cloudpickle
 
 print("Dependencias instaladas")
 
-### %%
+
 # ============================================================================
-# Celda 2: Instalar y arrancar Ollama
+# Instalar y arrancar Ollama
 # ============================================================================
 print("Instalando Ollama...")
-#!curl -fsSL https://ollama.com/install.sh | sh
+!curl -fsSL https://ollama.com/install.sh | sh
 
 
-### %%
 # Iniciar Ollama en background
 print("\nIniciando servidor Ollama...")
 import subprocess
@@ -27,7 +26,7 @@ import time
 import requests
 
 # Usando nohup
-#!nohup ollama serve > /tmp/ollama.log 2>&1 &
+!nohup ollama serve > /tmp/ollama.log 2>&1 &
 
 time.sleep(15)
 
@@ -46,11 +45,11 @@ for attempt in range(max_attempts):
         else:
             print(f"Error iniciando Ollama: {e}")
             print("\nLog de Ollama:")
-            #!cat /tmp/ollama.log
+            !cat /tmp/ollama.log
 
-### %%
+
 # ============================================================================
-# Celda 3: Descargar modelos
+# Descargar modelos
 # ============================================================================
 MODELOS = [
     "llama3.1:70b",
@@ -76,7 +75,7 @@ for idx, model in enumerate(MODELOS, 1):
     print(f"{'='*60}")
 
     model_start = time.time()
-    #!ollama pull {model}
+    !ollama pull {model}
     model_elapsed = time.time() - model_start
 
     print(f"{model} descargado en {model_elapsed/60:.1f} minutos\n")
@@ -87,14 +86,14 @@ print(f"Todos los modelos descargados")
 print(f"Tiempo total: {total_elapsed/60:.1f} minutos")
 print(f"{'='*60}\n")
 
-### %%
+
 # Verificar modelos instalados
 print("Modelos disponibles:")
-#!ollama list
+!ollama list
 
-### %%
+
 # ============================================================================
-# Celda 2: Configurar MLflow y estructura (con validación)
+# Configurar MLflow y estructura (con validación)
 # ============================================================================
 from google.colab import drive
 drive.mount('/content/drive')
@@ -152,16 +151,16 @@ print(f"\nSube tus archivos a:")
 print(f"   - dev.json → {DATA_DIR}/raw/")
 print(f"   - solution.jsonl → {DATA_DIR}/raw/")
 
-### %%
+
 import sys
 sys.path.insert(0, SCRIPTS_DIR)
 from scoring import evaluate
 
 print("Scripts de evaluación configurados")
 
-### %%
+
 # ============================================================================
-# Celda 4: Funciones core y estrategias de ensemble
+# Funciones core y estrategias de ensemble
 # ============================================================================
 import numpy as np
 import requests
@@ -211,7 +210,8 @@ def cleanup_checkpoints(models, checkpoint_dir):
             os.remove(progress_file)
             print(f"{os.path.basename(progress_file)}")
 
-### %%
+
+# ===================== PROMPT Y LLAMADAS =====================
 def prepare_prompt(sample, prompt_template):
     ending_part = ""
     if sample.get("ending", "").strip():
@@ -266,7 +266,8 @@ def call_ollama(model, prompt, temperature=0.1, num_predict=10):
 
     return 3
 
-### %%
+
+# ===================== ESTRATEGIAS DE ENSEMBLE =====================
 class EnsembleStrategy:
 
     @staticmethod
@@ -350,7 +351,8 @@ def combine_predictions(all_predictions, models, method="average", weights=None)
 
     return final_predictions, stats
 
-### %%
+
+# ===================== MODEL LOGGING =====================
 class OllamaEnsembleModel(mlflow.pyfunc.PythonModel):
 
     def __init__(self, models, ensemble_method, weights=None, temperature=0.1, prompt_template=None):
@@ -386,10 +388,7 @@ class OllamaEnsembleModel(mlflow.pyfunc.PythonModel):
 
 print("Funciones y estrategias cargadas")
 
-### %%
-# ============================================================================
-# Celda 5: Función principal de experimento
-# ============================================================================
+
 DEFAULT_PROMPT_TEMPLATE = """You are an expert in word sense disambiguation.
 
 Story:
@@ -406,6 +405,10 @@ Answer ONLY with a number 1, 2, 3, 4 or 5. No explanation.
 
 Rating:"""
 
+
+# ============================================================================
+# Función principal de experimento
+# ============================================================================
 def run_experiment(
     experiment_name,
     models,
@@ -642,9 +645,9 @@ def run_experiment(
 
 print("Función de experimento lista")
 
-### %%
+
 # ============================================================================
-# Celda 6: Suite de experimentos completa
+# CELDA 6: SUITE DE EXPERIMENTOS COMPLETA
 # ============================================================================
 
 print("\n" + "="*80)
@@ -664,7 +667,6 @@ exp1 = run_experiment(
 )
 
 
-### %%
 
 # Experimento 2: Modelos grandes con majority vote
 exp2 = run_experiment(
@@ -676,8 +678,6 @@ exp2 = run_experiment(
     log_model=True
 )
 
-
-### %%
 
 # Experimento 3: Modelos grandes con pesos (favoreciendo a los mejores)
 exp3 = run_experiment(
@@ -691,8 +691,6 @@ exp3 = run_experiment(
 )
 
 
-### %%
-
 # Experimento 4: Solo top 2 modelos
 exp4 = run_experiment(
     experiment_name="exp4_top2_avg",
@@ -703,8 +701,6 @@ exp4 = run_experiment(
     log_model=True
 )
 
-
-### %%
 
 # ==================== Experimentos con modelos pequeños ====================
 
@@ -719,7 +715,6 @@ exp5 = run_experiment(
 )
 
 
-### %%
 
 # Experimento 6: Modelos medianos
 exp6 = run_experiment(
@@ -732,8 +727,6 @@ exp6 = run_experiment(
 )
 
 
-### %%
-
 # Experimento 7: Mix grande + pequeño (diversidad)
 exp7 = run_experiment(
     experiment_name="exp7_mixed_avg",
@@ -744,8 +737,6 @@ exp7 = run_experiment(
     log_model=False
 )
 
-
-### %%
 
 # ==================== Otras variaciones ====================
 
@@ -760,8 +751,6 @@ exp8 = run_experiment(
 )
 
 
-### %%
-
 # Experimento 9: Promedio con temperature alta
 exp9 = run_experiment(
     experiment_name="exp9_avg_temp0.7",
@@ -773,8 +762,8 @@ exp9 = run_experiment(
 )
 
 
-### %%
-
 print("\n" + "="*80)
 print("TODOS LOS EXPERIMENTOS TERMINADOS")
 print("="*80)
+
+

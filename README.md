@@ -19,27 +19,27 @@ Este proyecto implementa un sistema de desambiguación de sentidos de palabras u
 
 ```
 semeval_2026/
-├── data/                    # Datos del proyecto
-│   ├── raw/                # Datos originales (dev.json, solution.jsonl)
-│   ├── predictions/        # Predicciones generadas
-│   └── output/             # Archivos listos para submission
-├── scripts/                # Scripts principales
-│   ├── semeval_2026_mlflow.py    # Script principal con MLflow
-│   ├── zero_shot_ensemble.py     # Ensemble zero-shot
-│   ├── prepare_submission.py     # Preparar archivos para submission
-│   ├── scoring.py                # Evaluación de resultados
-│   ├── format_check.py           # Verificación de formato
-│   └── test_leakage.py           # Tests de data leakage
-├── notebooks/              # Notebooks de Jupyter
-├── configs/                # Archivos de configuración
-├── models/                 # Modelos guardados
-├── mlruns/                 # MLflow tracking (experimentos)
-├── src/                    # Código fuente del paquete
-├── tests/                  # Tests unitarios
-├── utilities/              # Utilidades auxiliares
-├── requirements.txt        # Dependencias Python
-├── setup.py               # Configuración del paquete
-└── activate_env.sh        # Script para activar entorno virtual
+├== data/                    # Datos del proyecto
+│   ├== raw/                # Datos originales (dev.json, solution.jsonl)
+│   ├== predictions/        # Predicciones generadas
+│   └== output/             # Archivos listos para submission
+├== scripts/                # Scripts principales
+│   ├== semeval_2026_mlflow.py    # Script principal con MLflow
+│   ├== zero_shot_ensemble.py     # Ensemble zero-shot
+│   ├== prepare_submission.py     # Preparar archivos para submission
+│   ├== scoring.py                # Evaluación de resultados
+│   ├== format_check.py           # Verificación de formato
+│   └== test_leakage.py           # Tests de data leakage
+├== notebooks/              # Notebooks de Jupyter
+├== configs/                # Archivos de configuración
+├== models/                 # Modelos guardados
+├== mlruns/                 # MLflow tracking (experimentos)
+├== src/                    # Código fuente del paquete
+├== tests/                  # Tests unitarios
+├== utilities/              # Utilidades auxiliares
+├== requirements.txt        # Dependencias Python
+├== setup.py               # Configuración del paquete
+└== activate_env.sh        # Script para activar entorno virtual
 ```
 
 ## 🛠️ Instalación
