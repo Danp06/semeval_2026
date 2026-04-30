@@ -209,3 +209,5 @@ __marimo__/
 
 data/output
 data/predictions
+data/processed
+article
